@@ -5,6 +5,7 @@ import Sidebar from "@/components/Sidebar"
 import Projects from "@/components/Pages/Projects"
 import  Contact  from "@/components/Pages/Contact"
 import  About  from "@/components/Pages/About"
+import Testimonial from "@/components/Pages/Testimonials"
 
 export default function Admin() {
   const [selectedMenu, setSelectedMenu] = useState("Projects")
@@ -18,7 +19,8 @@ export default function Admin() {
       <main className="flex-1 p-6 bg-muted overflow-auto">
         {selectedMenu === "Projects" && <Projects />}
         {selectedMenu === "Contact" && <Contact/>}
-        {selectedMenu === "About" && <About/>}
+        {selectedMenu === "About" && <About/>} 
+        {selectedMenu === "Testimonials" && <Testimonial/>} 
       </main>
     </div>
   )

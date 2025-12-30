@@ -12,12 +12,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-
+import { confirmPasswordReset } from "@/services/tokenService";
 export default function ForgetPassword() {
   const [password, setPassword] = useState("")
   const [confirmPassword, setConfirmPassword] = useState("")
   const [loading, setLoading] = useState(false)
-  const [token, setToken] = useState<string | null>(null)
+  const [token, setToken] = useState<string>('')
   const [error, setError] = useState("")
 
   const searchParams = useSearchParams()
@@ -47,16 +47,20 @@ export default function ForgetPassword() {
     }
 
     setLoading(true)
-    try {
-      // Simulate API request to reset password
-      console.log("Token:", token)
-      console.log("New Password:", password)
-
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-
-      alert("Password has been reset successfully!")
-      router.push("/")
-    } catch (err) {
+  try {
+    // Simulate API request to reset password
+    console.log("Token:", token)
+    console.log("New Password:", password)
+    const emailfinal = localStorage.getItem("email")
+    if (!emailfinal) {
+      setError("Missing email in local storage.")
+      setLoading(false)
+      return
+    }
+    const res = await confirmPasswordReset(emailfinal, token, password)
+    alert("Password has been reset successfully!")
+    router.push("/")
+  } catch (err) {
       console.error(err)
       setError("Failed to reset password.")
     } finally {

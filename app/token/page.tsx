@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -12,28 +12,38 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-
+import { requestPasswordReset } from "@/services/tokenService";
+// import { email } from "zod"
 
 export default function TokenPage() {
   const [token, setToken] = useState("")
   const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
+  const [email, setEmail] = useState("")
   const router = useRouter()
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError("")
-
+ useEffect(() => {
+  const emailfinal = localStorage.getItem("email") || ""; // default to empty string
+  setEmail(emailfinal);
+  const fetch = async () =>{
+ const res = await requestPasswordReset(emailfinal);
+    console.log(res.message)
     if (!token.trim()) {
       setError("Please enter your token.")
       return
     }
+  }
+  fetch()
+}, []);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    setError("")
+     
 
     setLoading(true)
     try {
       // Optional: Validate token with API here
       console.log("Token entered:", token)
-
       // Navigate to forgetpassword page with token
       router.push(`/forgetpassword?token=${encodeURIComponent(token)}`)
     } catch (err) {

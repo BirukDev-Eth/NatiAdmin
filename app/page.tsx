@@ -35,7 +35,7 @@ const handleSubmit = async (e: React.FormEvent) => {
 
     const data = await response.json()
     localStorage.setItem("token", data.token)
-
+    localStorage.setItem("email",data.email)
     if (response.ok) {
       // ✅ Login successful
       console.log("Login success:", data)

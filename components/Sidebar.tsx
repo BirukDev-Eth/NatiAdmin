@@ -1,14 +1,14 @@
 "use client"
 
 import Link from "next/link"
-import { Folder, Mail, Info, Menu } from "lucide-react"
+import { Folder, Mail, Info, Menu , MessageSquare } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-
 const menuItems = [
   { name: "Projects", icon: Folder },
   { name: "Contact", icon: Mail },
   { name: "About", icon: Info },
+  { name: "Testimonials", icon: MessageSquare },
 ]
 
 export default function Sidebar({
